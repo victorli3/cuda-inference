@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="320" viewBox="0 0 880 320" role="img" aria-labelledby="title desc">
+  <title id="title">Static and continuous batching with two slots</title>
+  <desc id="desc">Request A runs for three decode steps and B for seven. With static batching, A’s slot sits idle for four steps before C runs at steps 8–10. Continuous batching reuses the slot for C at steps 4–6 while B continues.</desc>
+  <style>
+    text { font-family: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif; font-size: 18px; font-weight: 500; }
+    .mode { font-size: 24px; font-weight: 600; fill: #f1f1f2; }
+    .axis, .note { fill: #b9bbc1; font-size: 16px; font-weight: 400; }
+    .steps text { font-family: "IBM Plex Mono", Consolas, "Liberation Mono", monospace; font-size: 16px; font-variant-numeric: tabular-nums; }
+    .bars { text-anchor: middle; fill: #151618; }
+    .idle { fill: #d4d5d9; font-size: 16px; }
+    @media (max-width: 560px) {
+      .steps text, .mode, .axis, .note, .bars text, .request { font-size: 28px; }
+      .mode { font-weight: 500; }
+      .axis, .note, .steps { transform: translateY(4px); }
+      .bars text, .request { transform: translateY(4px); }
+    }
+  </style>
+  <defs>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse">
+      <path d="M-2 2L2 -2M0 8L8 0M6 10L10 6" fill="none" stroke="#ffffff" stroke-opacity=".07"/>
+    </pattern>
+    <g id="pair">
+      <rect x="208" width="192" height="48" rx="4" fill="#c6c8ce"/>
+      <rect x="208" y="52" width="448" height="48" rx="4" fill="#50535b"/>
+      <path d="M272 0v8m0 32v8M336 0v8m0 32v8" stroke="#17181b" stroke-opacity=".38"/>
+      <path d="M272 52v8m0 32v8M336 52v8m0 32v8M400 52v8m0 32v8M464 52v8m0 32v8M528 52v8m0 32v8M592 52v8m0 32v8" stroke="#fff" stroke-opacity=".32"/>
+      <text class="request" x="304" y="30">Request A</text>
+      <text class="request" x="432" y="82" fill="#ffffff">Request B</text>
+    </g>
+    <g id="queued">
+      <rect width="192" height="48" rx="4" fill="#ffbf59"/>
+      <path d="M64 0v8m0 32v8M128 0v8m0 32v8" stroke="#151618" stroke-opacity=".38"/>
+      <text class="request" x="96" y="30">Request C</text>
+    </g>
+  </defs>
+  <rect width="880" height="320" rx="12" fill="#17181b"/>
+  <text class="axis" x="28" y="40">Decode step</text>
+  <g class="steps" fill="#b9bbc1" text-anchor="middle">
+    <text x="240" y="40">1</text><text x="304" y="40">2</text>
+    <text x="368" y="40">3</text><text x="432" y="40">4</text>
+    <text x="496" y="40">5</text><text x="560" y="40">6</text>
+    <text x="624" y="40">7</text><text x="688" y="40">8</text>
+    <text x="752" y="40">9</text><text x="816" y="40">10</text>
+  </g>
+  <path d="M208 52V296M272 52V296M336 52V296M400 52V296M464 52V296M528 52V296M592 52V296M656 52V296M720 52V296M784 52V296M848 52V296" stroke="#fff" stroke-opacity=".09"/>
+  <path d="M28 176H848" stroke="#fff" stroke-opacity=".1"/>
+  <g transform="translate(0 56)">
+    <text class="mode" x="28" y="44">Static</text>
+    <text class="note" x="28" y="72">C at step 8</text>
+    <g class="bars">
+      <use href="#pair"/>
+      <rect x="400" width="256" height="48" fill="url(#hatch)"/>
+      <text class="idle" x="528" y="30">4 idle steps</text>
+      <use href="#queued" x="656"/>
+    </g>
+  </g>
+  <g transform="translate(0 196)">
+    <text class="mode" x="28" y="44">Continuous</text>
+    <text class="note" x="28" y="72">C at step 4</text>
+    <g class="bars">
+      <use href="#pair"/>
+      <use href="#queued" x="400"/>
+    </g>
+  </g>
+</svg>
